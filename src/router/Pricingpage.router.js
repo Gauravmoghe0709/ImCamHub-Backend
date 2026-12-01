@@ -45,9 +45,30 @@ const {
   updateFinalCta,
   deleteFinalCta,
 } = require("../controllers/PricingPage controllers/PricingpageFinalCtaController");
+const {
+  createPricingPageHeading,
+  getPricingPageHeading,
+  updatePricingPageHeading,
+  getPublicPricingPageHeading,
+} = require("../controllers/PricingPage controllers/PricingPageHeading.Controller");
+const {
+  createPricingPageFeatures,
+  getPricingPageFeatures,
+  updatePricingPageFeatures,
+  addFeatures,
+  updateFeature,
+  deleteFeature,
+  reorderFeature,
+  getPublicPricingPageFeatures,
+} = require("../controllers/PricingPage controllers/PricingPageFeatures.Controller");
 
 
 const router = express.Router();
+
+// =====================================================
+// IMPORTANT: Specific routes MUST come before generic parameter routes
+// Otherwise express will match /admin/pricing-page/heading as :id parameter
+// =====================================================
 
 // =====================================================
 // Public Pricing Page API
@@ -55,9 +76,78 @@ const router = express.Router();
 router.get("/pricing-page", getPublicPricingPage);
 
 // =====================================================
-// Admin Pricing Page APIs
+// Features Page Heading — Specific Routes (before generic :id routes)
 // =====================================================
+router.post(
+  "/admin/pricing-page/heading",
+  protectedRoute,
+  createPricingPageHeading
+);
 
+router.get(
+  "/admin/pricing-page/heading",
+  protectedRoute,
+  getPricingPageHeading
+);
+
+router.put(
+  "/admin/pricing-page/heading",
+  protectedRoute,
+  updatePricingPageHeading
+);
+
+router.get("/public/pricing-page/heading", getPublicPricingPageHeading);
+
+// =====================================================
+// Features Page Features — Specific Routes (before generic :id routes)
+// =====================================================
+router.post(
+  "/admin/pricing-page/features",
+  protectedRoute,
+  createPricingPageFeatures
+);
+
+router.get(
+  "/admin/pricing-page/features",
+  protectedRoute,
+  getPricingPageFeatures
+);
+
+router.put(
+  "/admin/pricing-page/features",
+  protectedRoute,
+  updatePricingPageFeatures
+);
+
+router.post(
+  "/admin/pricing-page/features/items",
+  protectedRoute,
+  addFeatures
+);
+
+router.patch(
+  "/admin/pricing-page/features/items/:featureId",
+  protectedRoute,
+  updateFeature
+);
+
+router.delete(
+  "/admin/pricing-page/features/items/:featureId",
+  protectedRoute,
+  deleteFeature
+);
+
+router.patch(
+  "/admin/pricing-page/features/items/:featureId/reorder",
+  protectedRoute,
+  reorderFeature
+);
+
+router.get("/public/pricing-page/features", getPublicPricingPageFeatures);
+
+// =====================================================
+// Generic Pricing Page Routes (AFTER specific routes)
+// =====================================================
 router.post(
   "/admin/pricing-page",
   protectedRoute,

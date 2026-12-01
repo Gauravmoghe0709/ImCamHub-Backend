@@ -1,7 +1,7 @@
 const { isValidObjectId } = require("mongoose");
 const PricingCard = require("../../model/Pricingpagemodel/PricingCard.model");
 
-const MAX_FEATURES_PER_CATEGORY = 5;
+const MAX_FEATURES_PER_CATEGORY = 10;
 const MIN_FEATURES_PER_CATEGORY = 1;
 
 /**

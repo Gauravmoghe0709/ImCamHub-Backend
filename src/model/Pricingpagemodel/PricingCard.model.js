@@ -12,9 +12,9 @@ const pricingCategorySchema = new mongoose.Schema(
       required: [true, "Features array is required"],
       validate: {
         validator: function (arr) {
-          return arr && arr.length > 0 && arr.length <= 5;
+          return arr && arr.length > 0 && arr.length <= 10;
         },
-        message: "Features must contain between 1 and 5 items",
+        message: "Features must contain between 1 and 10 items",
       },
     },
   },
